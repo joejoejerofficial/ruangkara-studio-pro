@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="RuangKara Studio — AI vocal separation, stem mixer and mastering in your browser.">
+  <title>RuangKara Studio PRO</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://huggingface.co" crossorigin>
+  <style>
+    :root{color-scheme:dark;--bg:#090b14;--panel:#121827;--panel2:#171f31;--line:#26334a;--text:#f3f6ff;--muted:#9ba8c0;--cyan:#53e1e8;--purple:#a88cff;--green:#75e6b0;--danger:#ff7d91;--radius:20px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1c2441 0,transparent 42%),radial-gradient(ellipse at 90% 20%,#172c3b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:0 0 max(28px,env(safe-area-inset-bottom))}
+    .wrap{width:min(100%,920px);margin:0 auto;padding:18px 14px 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 2px 22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#6c5ce7,#2ed6d0);display:grid;place-items:center;color:#07121a;font-size:23px;font-weight:900;box-shadow:0 0 28px #5edee633}.brand h1{font-size:18px;line-height:1.15;margin:0;letter-spacing:.04em}.brand p{font-size:10px;color:var(--muted);letter-spacing:.18em;margin:4px 0 0}.pill{border:1px solid #356b70;background:#10282c;color:#8ef4e7;border-radius:999px;padding:6px 10px;font-size:10px;letter-spacing:.12em;white-space:nowrap}
+    .hero{padding:22px 18px;border:1px solid #33445c;border-radius:26px;background:linear-gradient(125deg,#171e31ee,#101b28ee);box-shadow:0 20px 60px #0005;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-90px;top:-110px;background:#53e1e811;filter:blur(2px)}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.22em;font-weight:800}.hero h2{font-size:clamp(25px,7vw,38px);line-height:1.08;margin:9px 0 10px;letter-spacing:-.04em}.hero h2 span{color:var(--cyan)}.hero p{color:#b6c1d4;max-width:620px;margin:0;font-size:13px}.hero-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.hero-stats span{font-size:10px;border:1px solid #33445b;background:#111a2a;padding:6px 9px;border-radius:999px;color:#c9d6e9}
+    .section{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,#141c2bfa,#0f1623fa);padding:17px;box-shadow:0 10px 30px #0002}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section h3{font-size:15px;margin:0;letter-spacing:.02em}.num{font-size:10px;color:var(--cyan);letter-spacing:.15em;font-weight:800}.hint{color:var(--muted);font-size:12px;margin:5px 0 0}.upload{display:block;position:relative;width:100%;min-height:190px;border:1.5px dashed #46617a;border-radius:17px;padding:28px 14px;text-align:center;background:#101a29;cursor:pointer;transition:.2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden}.upload:active{transform:scale(.99);border-color:var(--cyan)}.upload .upicon{font-size:30px;color:var(--cyan)}.upload strong{display:block;margin:6px 0 3px}.upload small{display:block;color:var(--muted);font-size:11px}.filemeta{display:none;margin-top:12px;border:1px solid #30445c;background:#0e1927;border-radius:13px;padding:10px 12px;font-size:12px;color:#d5e2f5;word-break:break-word}#waveform{display:block;width:100%;height:54px;margin-top:8px;border-radius:8px;background:#0a1220}.filemeta b{color:var(--cyan)}input[type=file]{position:absolute;inset:0;z-index:5;display:block;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;touch-action:manipulation;-webkit-appearance:none}
+    .notice{display:flex;gap:9px;padding:11px 12px;border-radius:13px;background:#13232b;border:1px solid #24505a;color:#b9e9e7;font-size:11px;margin-top:12px}.notice .i{font-size:16px}.warning{background:#2b2117;border-color:#65502d;color:#f0d5a6}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{appearance:none;border:0;border-radius:13px;padding:12px 15px;background:linear-gradient(115deg,#7562e9,#3cbec7);color:#07121b;font-weight:850;font-size:13px;cursor:pointer;min-height:44px;box-shadow:0 8px 22px #3ebfbd22}.btn.secondary{background:#202b40;color:#dce7f8;border:1px solid #394a64;box-shadow:none}.btn.ghost{background:transparent;border:1px solid #43536d;color:#c6d3e7;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}.progress-wrap{display:none;margin-top:13px}.progress-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#bdc9dc;margin-bottom:7px}.progress{height:8px;background:#263348;border-radius:99px;overflow:hidden}.progress>i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:99px;transition:width .2s}.progress.indeterminate>i{width:35%;animation:slide 1.2s ease-in-out infinite alternate}@keyframes slide{from{transform:translateX(-10%)}to{transform:translateX(210%)}}
+    .status{font-size:12px;color:var(--muted);margin:10px 0 0;min-height:18px}.status.good{color:var(--green)}.status.bad{color:var(--danger)}
+    .stem-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stem{border:1px solid #2d3a50;background:#111a29;border-radius:16px;padding:12px;min-width:0}.stem-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.stem-name{font-weight:800;font-size:13px}.stem-type{font-size:9px;color:var(--muted);letter-spacing:.12em}.stem-actions{display:flex;gap:6px;margin-top:8px}.mini{border:1px solid #3b4b64;background:#1b2940;color:#d7e3f5;border-radius:8px;padding:5px 8px;font-size:10px;cursor:pointer}.mini.active{border-color:var(--cyan);color:var(--cyan);background:#133039}.range-row{display:flex;align-items:center;gap:8px;margin-top:11px}.range-row input{width:100%;accent-color:var(--cyan)}.db{font-variant-numeric:tabular-nums;color:var(--cyan);font-size:10px;min-width:42px;text-align:right}
+    input[type=range]{accent-color:var(--cyan);min-width:0}.master-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.control{padding:11px;border:1px solid #2c3a50;background:#111a29;border-radius:14px}.control label{font-size:11px;color:#d5e0f1;display:flex;justify-content:space-between;gap:6px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}.control input{width:100%;margin-top:10px}
+    .transport{display:grid;grid-template-columns:1fr 1fr;gap:9px}.transport .btn{width:100%}.export-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:end}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}.field select{width:100%;background:#101a29;border:1px solid #35445c;color:var(--text);padding:11px;border-radius:11px;font:inherit;font-size:12px}
+    .footer{text-align:center;color:#74829a;font-size:10px;padding:22px 10px 0}.footer strong{color:#aab9cf}.hidden{display:none!important}.small{font-size:10px;color:var(--muted)}
+    @media(min-width:700px){.wrap{padding:28px 20px 44px}.hero{padding:30px}.section{padding:20px}.stem-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:420px){.pill{font-size:9px;padding:5px 8px}.stem-grid{gap:7px}.stem{padding:10px}.master-grid{gap:7px}.control{padding:9px}.section{padding:14px}.transport{grid-template-columns:1fr}.hero{padding:19px 16px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">♫</div><div><h1>RUANGKARA STUDIO</h1><p>AI KARAOKE · MIX · MASTER</p></div></div>
+      <span class="pill">PRO BUILD 05.1 · iOS UPLOAD FIX</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">YOUR PERSONAL AI RECORDING ROOM</div>
+      <h2>Make your song<br><span>Karaoke Ready.</span></h2>
+      <p>Asingkan vokal, kawal setiap stem dan hasilkan instrumental yang lebih seimbang — terus dalam browser anda.</p>
+      <div class="hero-stats"><span>ON-DEVICE AI</span><span>4 STEMS</span><span>WAV + MP3</span><span>iPHONE FRIENDLY</span></div>
+    </section>
+
+    <section class="section" id="uploadSection">
+      <div class="section-head"><div><div class="num">01 / SOURCE</div><h3>Muat naik lagu asal</h3></div><span class="small">MP3 · WAV · M4A</span></div>
+      <label class="upload" id="dropZone"><div class="upicon" aria-hidden="true">⇧</div><strong>Pilih fail audio</strong><small>Tekan untuk pilih lagu daripada Files / iPhone</small><small>Fail diproses dalam peranti — audio tidak dihantar ke server.</small><input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac" aria-label="Pilih fail audio"></label>
+      <div class="filemeta" id="fileMeta"><canvas id="waveform" width="760" height="108"></canvas></div>
+      <div class="notice"><span class="i">🔒</span><div><b>Privasi audio:</b> Lagu anda kekal pada peranti. Hanya model AI (~166 MB) dimuat turun daripada Hugging Face semasa penggunaan pertama.</div></div>
+      <div class="notice warning"><span class="i">⚠️</span><div>Model 4-stem menggunakan memori yang besar. Untuk ujian pertama di iPhone, cuba klip 30–60 saat dahulu. Lagu panjang mungkin lebih stabil diproses pada komputer.</div></div>
+      <div class="actions"><button class="btn" id="separateBtn" disabled>MULA AI SEPARATION</button><button class="btn secondary" id="clearBtn" disabled>Reset</button></div>
+      <div class="progress-wrap" id="progressWrap"><div class="progress-label"><span id="progressText">Bersedia…</span><span id="progressPct">0%</span></div><div class="progress" id="progressBar"><i id="progressFill"></i></div></div>
+      <p class="status" id="status" role="status" aria-live="polite">Pilih lagu untuk bermula.</p>
+    </section>
+
+    <section class="section hidden" id="mixerSection">
+      <div class="section-head"><div><div class="num">02 / STEM MIXER</div><h3>Empat trek berasingan</h3></div><span class="small">HT-DEMUCS AI</span></div>
+      <p class="hint">Vokal dimatikan secara automatik untuk mod karaoke. Laraskan setiap trek mengikut cita rasa.</p>
+      <div class="stem-grid">
+        <article class="stem" data-stem="drums"><div class="stem-top"><div><div class="stem-name">🥁 Drums</div><div class="stem-type">RHYTHM</div></div></div><div class="range-row"><input id="gain-drums" type="range" min="-24" max="6" step="1" value="0"><output class="db" id="db-drums">0 dB</output></div><div class="stem-actions"><button class="mini" id="mute-drums">Mute</button><button class="mini" id="solo-drums">Solo</button></div></article>
+        <article class="stem" data-stem="bass"><div class="stem-top"><div><div class="stem-name">🎸 Bass</div><div class="stem-type">LOW END</div></div></div><div class="range-row"><input id="gain-bass" type="range" min="-24" max="6" step="1" value="0"><output class="db" id="db-bass">0 dB</output></div><div class="stem-actions"><button class="mini" id="mute-bass">Mute</button><button class="mini" id="solo-bass">Solo</button></div></article>
+        <article class="stem" data-stem="other"><div class="stem-top"><div><div class="stem-name">🎹 Other</div><div class="stem-type">INSTRUMENTS</div></div></div><div class="range-row"><input id="gain-other" type="range" min="-24" max="6" step="1" value="0"><output class="db" id="db-other">0 dB</output></div><div class="stem-actions"><button class="mini" id="mute-other">Mute</button><button class="mini" id="solo-other">Solo</button></div></article>
+        <article class="stem" data-stem="vocals"><div class="stem-top"><div><div class="stem-name">🎤 Vocals</div><div class="stem-type">LEAD VOICE</div></div></div><div class="range-row"><input id="gain-vocals" type="range" min="-60" max="6" step="1" value="-60"><output class="db" id="db-vocals">OFF</output></div><div class="stem-actions"><button class="mini active" id="mute-vocals">Mute</button><button class="mini" id="solo-vocals">Solo</button></div></article>
+      </div>
+      <div class="actions"><button class="btn secondary" id="karaokePreset">Karaoke Mode</button><button class="btn secondary" id="originalPreset">Original Mix</button><button class="btn ghost" id="resetMix">Reset Mix</button></div>
+    </section>
+
+    <section class="section hidden" id="masterSection">
+      <div class="section-head"><div><div class="num">03 / MASTER CHAIN</div><h3>Studio tone & dynamics</h3></div><span class="small">LIVE PROCESSING</span></div>
+      <p class="hint">Laraskan nada akhir secara lembut. Mulakan dengan 0 dB dan elakkan boost berlebihan.</p>
+      <div class="master-grid">
+        <div class="control"><label for="bassEQ">Bass <output id="bassEQv">0 dB</output></label><input id="bassEQ" type="range" min="-6" max="6" step="0.5" value="0"></div>
+        <div class="control"><label for="clarityEQ">Clarity <output id="clarityEQv">0 dB</output></label><input id="clarityEQ" type="range" min="-6" max="6" step="0.5" value="0"></div>
+        <div class="control"><label for="airEQ">Air <output id="airEQv">0 dB</output></label><input id="airEQ" type="range" min="-6" max="6" step="0.5" value="0"></div>
+      </div>
+      <div class="notice"><span class="i">🎚️</span><div>Master chain: EQ lembut, compressor dan peak limiter. Ini pemprosesan asas dalam browser — keputusan akhir tetap bergantung pada kualiti rakaman asal.</div></div>
+    </section>
+
+    <section class="section hidden" id="listenSection">
+      <div class="section-head"><div><div class="num">04 / MONITOR</div><h3>Dengar & bandingkan</h3></div><span class="small">A / B LISTENING</span></div>
+      <div class="transport"><button class="btn" id="playKaraoke">▶ Main Karaoke</button><button class="btn secondary" id="playOriginal">▶ Dengar Lagu Asal</button></div>
+      <div class="actions"><button class="btn ghost" id="stopBtn">■ Stop</button><button class="btn ghost" id="vocalToggle">Vokal: OFF</button></div>
+      <p class="status" id="playStatus">Pilih mod untuk mendengar hasil.</p>
+    </section>
+
+    <section class="section hidden" id="exportSection">
+      <div class="section-head"><div><div class="num">05 / FINAL OUTPUT</div><h3>Eksport hasil studio</h3></div><span class="small">HIGH QUALITY</span></div>
+      <div class="export-row">
+        <div class="field"><label for="exportFormat">Format fail</label><select id="exportFormat"><option value="wav24">WAV · 24-bit</option><option value="wav16">WAV · 16-bit</option><option value="mp3_320">MP3 · 320 kbps</option><option value="mp3_192">MP3 · 192 kbps</option></select></div>
+        <button class="btn" id="exportBtn">⬇ Export Mix</button>
+      </div>
+      <p class="status" id="exportStatus">Export akan menggunakan tetapan mixer dan master chain semasa.</p>
+    </section>
+
+    <footer class="footer"><strong>RUANGKARA STUDIO PRO</strong><br>Local AI audio processing · Model: HT-Demucs ONNX · Build 05.1<br><span>AI separation tidak boleh menjamin pemisahan sempurna untuk setiap rakaman.</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
